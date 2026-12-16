@@ -794,23 +794,66 @@ let audio = null;
 let soundOn = false;
 let lastPing = 0;
 
-// A short ping whose pitch rises with the square root of the tension, as on a real string
+// A plucked string: its shape runs around a loop and gets duller every time (Karplus-Strong).
+// It is made once, at PLUCK_PITCH, and played faster or slower for the other notes
+const PLUCK_PITCH = 208;
+let pluck = null;
+
+function makePluck() {
+    const rate = audio.sampleRate;
+    const period = Math.round(rate / PLUCK_PITCH);
+    const buffer = audio.createBuffer(1, Math.round(rate * 0.7), rate);
+    const data = buffer.getChannelData(0);
+
+    // The string pulled to a point by a soft fingertip, plus a little roughness
+    for (let i = 0; i < period; i++) {
+        const s = i / period;
+        data[i] = (s < 0.22 ? s / 0.22 : (1 - s) / 0.78) - 0.5 + (Math.random() - 0.5) * 0.25;
+    }
+
+    let peak = 0;
+    for (let i = period; i < data.length; i++) {
+        data[i] = 0.95 * (0.5 * data[i - period] + 0.25 * (data[i - period + 1] + data[Math.max(0, i - period - 1)]));
+    }
+    data.forEach(value => { peak = Math.max(peak, Math.abs(value)); });
+    // No click at the start, silence at the end
+    data.forEach((value, i) => {
+        data[i] = value / peak * Math.min(1, i / (rate * 0.003)) * Math.min(1, (data.length - i) / (rate * 0.1));
+    });
+    return buffer;
+}
+
+// The pitch rises with the square root of the tension, as on a real string
 function ping(index) {
     if (!soundOn || performance.now() - lastPing < 35) return;
     lastPing = performance.now();
-    const pitch = 330 * Math.sqrt(tension / 52) * NOTES[index % 5] * (1 + Math.floor(index / 5) % 2);
+    pluck = pluck || makePluck();
     const now = audio.currentTime;
-    [[1, 0.12], [2.76, 0.03]].forEach(([ratio, volume]) => {
-        const tone = audio.createOscillator();
-        const gain = audio.createGain();
-        tone.type = 'triangle';
-        tone.frequency.value = pitch * ratio;
-        gain.gain.setValueAtTime(volume, now);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
-        tone.connect(gain).connect(audio.destination);
-        tone.start(now);
-        tone.stop(now + 0.5);
-    });
+    const pitch = Math.sqrt(tension / 52) * NOTES[index % 5];
+
+    const string = audio.createBufferSource();
+    const muffle = audio.createBiquadFilter();
+    const volume = audio.createGain();
+    string.buffer = pluck;
+    string.playbackRate.value = pitch;
+    muffle.type = 'lowpass';
+    muffle.frequency.value = 750;
+    muffle.Q.value = 0.5;
+    volume.gain.value = 0.35;
+    string.connect(muffle).connect(volume).connect(audio.destination);
+    string.start(now);
+
+    // The frame of the racket answers with a soft thud
+    const thud = audio.createOscillator();
+    const fade = audio.createGain();
+    thud.frequency.setValueAtTime(150, now);
+    thud.frequency.exponentialRampToValueAtTime(75, now + 0.07);
+    fade.gain.setValueAtTime(0.0001, now);
+    fade.gain.exponentialRampToValueAtTime(0.16, now + 0.004);
+    fade.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+    thud.connect(fade).connect(audio.destination);
+    thud.start(now);
+    thud.stop(now + 0.12);
 }
 
 soundButton.addEventListener('click', () => {
