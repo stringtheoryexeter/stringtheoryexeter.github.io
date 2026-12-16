@@ -22,7 +22,8 @@ stringtheoryexeter.github.io/
 ## Overview
 
 Single-page website featuring:
-- Hero section with animated polaroid photos
+- Hero with a playable string bed: strings bend, vibrate and (optionally) ping, with a tension slider that feeds the booking message
+- Polaroid photos pegged to a string
 - Services, promotions, and a link to the Google Sheets stock and price list
 - Team profiles with images
 - Image gallery
@@ -30,13 +31,13 @@ Single-page website featuring:
 
 ## Design
 
-**Brutalist aesthetic** with lighter color palette, bold typography, thick borders, and interactive animations including floating polaroids, hover effects, and scroll-triggered fade-ins.
+**Brutalist aesthetic** with a tennis theme: heavy expanded type, thick borders, flat color blocks, an animated tennis-ball atom painted on the strings, promo tickets on a hard court, two-tone team portraits, and a ball that rolls along the navigation as you scroll.
 
 ## Features
 
 - ✅ Brutalist design
 - ✅ Fully responsive
-- ✅ Animated polaroid backgrounds
+- ✅ Playable string bed
 - ✅ Interactive hover effects
 - ✅ Stock and prices in Google Sheets (linked)
 - ✅ Smooth scroll navigation
@@ -45,9 +46,9 @@ Single-page website featuring:
 ## Technical Stack
 
 - HTML5, CSS3, Vanilla JavaScript
-- Google Fonts (Inter, Montserrat)
+- Google Fonts (Archivo)
 - CSS Grid & Flexbox
-- IntersectionObserver API
+- Canvas, Web Audio, and IntersectionObserver APIs
 
 ## License
 
