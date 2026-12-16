@@ -5,13 +5,17 @@ Premium racket stringing & customization website with brutalist design and inter
 ## Project Structure
 
 ```
-string_theory_exeter2/
+stringtheoryexeter.github.io/
 ├── index.html          # Main HTML file
 ├── css/
 │   └── styles.css      # Styles and animations
 ├── js/
 │   └── main.js         # JavaScript functionality
-├── images/             # Photos and images
+├── images/             # Original photos, plus og.jpg (social preview)
+│   └── web/            # Resized WebP versions used by the page
+├── favicon.svg
+├── robots.txt
+├── sitemap.xml
 └── README.md
 ```
 
@@ -19,7 +23,7 @@ string_theory_exeter2/
 
 Single-page website featuring:
 - Hero section with animated polaroid photos
-- Services, promotions, and live Google Sheets stock integration
+- Services, promotions, and a link to the Google Sheets stock and price list
 - Team profiles with images
 - Image gallery
 - Contact information
@@ -34,7 +38,7 @@ Single-page website featuring:
 - ✅ Fully responsive
 - ✅ Animated polaroid backgrounds
 - ✅ Interactive hover effects
-- ✅ Live Google Sheets integration
+- ✅ Stock and prices in Google Sheets (linked)
 - ✅ Smooth scroll navigation
 - ✅ Vanilla JavaScript (no frameworks)
 
@@ -47,7 +51,7 @@ Single-page website featuring:
 
 ## License
 
-© 2025 STRING.THEORY.EXETER. All rights reserved.
+© 2026 STRING.THEORY.EXETER. All rights reserved.
 
 ## Developer
 
