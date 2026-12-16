@@ -23,6 +23,7 @@ stringtheoryexeter.github.io/
 
 Single-page website featuring:
 - Hero with a playable string bed: strings bend, vibrate and (optionally) ping, with a tension slider that feeds the booking message
+- A rally game: tap, grab or throw the ball, one bounce allowed. Bounce height follows the tension slider, and the best rally is saved in the browser
 - Polaroid photos pegged to a string
 - Services, promotions, and a link to the Google Sheets stock and price list
 - Team profiles with images
@@ -31,7 +32,7 @@ Single-page website featuring:
 
 ## Design
 
-**Brutalist aesthetic** with a tennis theme: heavy expanded type, thick borders, flat color blocks, the STE logo as a ball that sinks into the strings like a planet bending space, promo tickets on a hard court, two-tone team portraits, and a ball that rolls along the navigation as you scroll.
+**Brutalist aesthetic** with a tennis theme: heavy expanded type, thick borders, flat color blocks, a tennis ball with a mullet that sinks into the strings like a planet bending space, promo tickets on a hard court, two-tone team portraits, and a ball that rolls along the navigation as you scroll.
 
 ## Features
 
