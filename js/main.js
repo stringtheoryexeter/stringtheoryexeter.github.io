@@ -54,9 +54,12 @@ const canvas = document.querySelector('.string-bed');
 const ctx = canvas.getContext('2d');
 
 const INK = '#1a1a1a';
-const RED = '#ff4444';
-const BLUE = '#4444ff';
+const PAPER = '#f8f8f8';
 const YELLOW = '#ffee44';
+
+// The logo inside a circle of radius 100, the same shapes as images/logo.svg
+const LETTERS = new Path2D('M-73-38H110V-20H10V38H-6V-20H-65V-7H-30L-22 1V30L-30 38H-81V22H-38V9H-73L-81 1V-30Z');
+const BARS = new Path2D('M49-5.75H110V7.75H49ZM49 23.25H110V36.75H49Z');
 
 let width = 0;
 let height = 0;
@@ -73,7 +76,7 @@ let heroVisible = true;
 const well = { x: 0, y: 0, size: 1, radius: 1, depth: 0, pinch: 0 };
 
 // The ball's height: 0 is the flat string bed, above 0 is sunk in, below 0 is in the air
-const ball = { z: 1, speed: 0, turn: 0.5 };
+const ball = { z: 1, speed: 0, turn: 0 };
 const GRAVITY = 60;
 const stiffness = () => GRAVITY * (tension / 52) ** 2;
 const restingDepth = () => GRAVITY / stiffness();
@@ -140,8 +143,8 @@ function update(string, now) {
 
 const PAINTS = [
     { color: INK, reach: Infinity },
-    { color: BLUE, reach: 0.36 },
-    { color: RED, reach: 0.24 }
+    { color: INK, reach: 0.36 },
+    { color: YELLOW, reach: 0.26 }
 ];
 
 function paintAt(x, y) {
@@ -188,7 +191,7 @@ function drawStrings() {
     }));
 
     const bare = width < 769 ? 1.1 : 1.4;
-    const painted = gap * 0.5;
+    const painted = gap * 0.36;
     [mainPaths, crossPaths, overPaths].forEach((paths, level) => {
         if (level) {
             // Thin gaps beside the upper string keep the weave readable
@@ -222,18 +225,20 @@ function drawBall() {
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(ball.turn);
-    ctx.fillStyle = YELLOW;
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = radius * 0.16;
+    ctx.scale(radius / 100, radius / 100);
     ctx.beginPath();
-    ctx.arc(0, 0, radius, 0, 2 * Math.PI);
-    ctx.fill();
+    ctx.arc(0, 0, 100, 0, 2 * Math.PI);
+    // A thin light rim keeps the logo's yellow bars apart from the yellow strings
+    ctx.strokeStyle = PAPER;
+    ctx.lineWidth = 9;
     ctx.stroke();
-    [0, Math.PI].forEach(side => {
-        ctx.beginPath();
-        ctx.arc(-Math.cos(side) * radius * 1.25, 0, radius * 0.86, side - 0.92, side + 0.92);
-        ctx.stroke();
-    });
+    ctx.fillStyle = INK;
+    ctx.fill();
+    ctx.clip();
+    ctx.fillStyle = PAPER;
+    ctx.fill(LETTERS);
+    ctx.fillStyle = YELLOW;
+    ctx.fill(BARS);
     ctx.restore();
 }
 
@@ -252,8 +257,11 @@ function moveBall(seconds) {
         ball.z += ball.speed * dt;
         if (!touching && ball.z > 0 && ball.speed > 4) twang(ball.speed);
     }
+    // It spins in the air, then settles with the logo upright
+    const upright = Math.round(ball.turn / (2 * Math.PI)) * 2 * Math.PI;
     if (ball.z < 0) ball.turn += seconds * 3;
-    return Math.abs(ball.speed) > 0.02 || Math.abs(ball.z - restingDepth()) > 0.003;
+    else ball.turn += (upright - ball.turn) * Math.min(1, seconds * 7);
+    return Math.abs(ball.turn - upright) > 0.003 || Math.abs(ball.speed) > 0.02 || Math.abs(ball.z - restingDepth()) > 0.003;
 }
 
 function draw(now) {

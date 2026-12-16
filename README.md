@@ -11,7 +11,7 @@ stringtheoryexeter.github.io/
 │   └── styles.css      # Styles and animations
 ├── js/
 │   └── main.js         # JavaScript functionality
-├── images/             # Original photos, plus og.jpg (social preview)
+├── images/             # Original photos, plus og.jpg (social preview) and the logo files
 │   └── web/            # Resized WebP versions used by the page
 ├── favicon.svg
 ├── robots.txt
@@ -31,7 +31,7 @@ Single-page website featuring:
 
 ## Design
 
-**Brutalist aesthetic** with a tennis theme: heavy expanded type, thick borders, flat color blocks, a tennis ball that sinks into the strings like a planet bending space, promo tickets on a hard court, two-tone team portraits, and a ball that rolls along the navigation as you scroll.
+**Brutalist aesthetic** with a tennis theme: heavy expanded type, thick borders, flat color blocks, the STE logo as a ball that sinks into the strings like a planet bending space, promo tickets on a hard court, two-tone team portraits, and a ball that rolls along the navigation as you scroll.
 
 ## Features
 
