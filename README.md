@@ -31,7 +31,7 @@ Single-page website featuring:
 
 ## Design
 
-**Brutalist aesthetic** with a tennis theme: heavy expanded type, thick borders, flat color blocks, an animated tennis-ball atom painted on the strings, promo tickets on a hard court, two-tone team portraits, and a ball that rolls along the navigation as you scroll.
+**Brutalist aesthetic** with a tennis theme: heavy expanded type, thick borders, flat color blocks, a tennis ball that sinks into the strings like a planet bending space, promo tickets on a hard court, two-tone team portraits, and a ball that rolls along the navigation as you scroll.
 
 ## Features
 
