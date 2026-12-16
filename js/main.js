@@ -1,20 +1,4 @@
-// Smooth scrolling navigation
 const navLinks = document.querySelectorAll('.nav-links a');
-
-navLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
-        e.preventDefault();
-        const targetId = link.getAttribute('href').substring(1);
-        const targetSection = document.getElementById(targetId);
-        
-        if (targetSection) {
-            targetSection.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-    });
-});
 
 // Update active navigation based on scroll position
 const sections = document.querySelectorAll('section[id]');
@@ -59,19 +43,3 @@ const fadeInObserver = new IntersectionObserver((entries) => {
 document.querySelectorAll('.fade-in').forEach(element => {
     fadeInObserver.observe(element);
 });
-
-// Prevent page scroll when scrolling inside stock iframe
-const stockSheet = document.querySelector('.stock-sheet');
-if (stockSheet) {
-    stockSheet.addEventListener('wheel', function(e) {
-        e.stopPropagation();
-    }, { passive: true });
-    
-    stockSheet.addEventListener('mouseenter', function() {
-        document.body.style.overflow = 'hidden';
-    });
-    
-    stockSheet.addEventListener('mouseleave', function() {
-        document.body.style.overflow = 'auto';
-    });
-}
