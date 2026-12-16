@@ -436,6 +436,41 @@ html:not(.js) .tension {
     to { transform: rotate(4deg); }
 }
 
+/* Brand wall: each name is a brick, and bricks stretch to fill their row */
+.brands {
+    padding-top: 2rem;
+}
+
+.brands h2 {
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+}
+
+.brands ul {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0 3px 3px 0;
+    list-style: none;
+}
+
+.brands li {
+    flex: 1 1 auto;
+    margin: 0 -3px -3px 0;
+    padding: 0.8rem clamp(1.3rem, 2.7vw, 2.5rem);
+    border: 3px solid var(--ink);
+    font-size: clamp(0.95rem, 1.5vw, 1.25rem);
+    font-weight: 800;
+    font-stretch: 115%;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.brands p {
+    margin-top: 0.8rem;
+    font-size: 0.85rem;
+}
+
 /* Section headers */
 .section-header {
     margin-bottom: 4rem;
@@ -954,6 +989,10 @@ footer a {
         padding: 1rem 1.5rem;
         font-size: 1rem;
         box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .brands li {
+        padding: 0.55rem 0.8rem;
     }
 
     .service {
